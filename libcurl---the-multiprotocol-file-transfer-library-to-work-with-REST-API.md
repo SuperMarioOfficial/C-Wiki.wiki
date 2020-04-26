@@ -1,3 +1,4 @@
+#### [source](https://stackoverflow.com/questions/4751785/libcurl-problem-with-getting-data-from-curl-easy-perform)
 ```c
 #include <stdlib.h>
 #include <string.h>
@@ -46,4 +47,17 @@ int main()
     }
 ```
 
-#### [source](https://stackoverflow.com/questions/4751785/libcurl-problem-with-getting-data-from-curl-easy-perform)
+#### [source](https://rapidapi.com/monapi.io/api/ip-anomaly-detection)
+```c
+CURL *hnd = curl_easy_init();
+
+curl_easy_setopt(hnd, CURLOPT_CUSTOMREQUEST, "GET");
+curl_easy_setopt(hnd, CURLOPT_URL, "https://monapi-io-ip-anomaly-monapi-v1.p.rapidapi.com/v1/ip/217.171.224.73");
+
+struct curl_slist *headers = NULL;
+headers = curl_slist_append(headers, "x-rapidapi-host: monapi-io-ip-anomaly-monapi-v1.p.rapidapi.com");
+headers = curl_slist_append(headers, "x-rapidapi-key: ef710f2e9bmsh6fc054a7ada6c87p1f86d3jsn40b8ec37e1e9");
+curl_easy_setopt(hnd, CURLOPT_HTTPHEADER, headers);
+
+CURLcode ret = curl_easy_perform(hnd);
+```
